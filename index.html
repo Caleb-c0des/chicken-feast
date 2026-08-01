@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chickenfeast.ng | Crispy Chicken, Fresh Taste</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@700;900&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* --- CSS VARIABLES & RESET --- */
+    :root {
+      --primary: #E63946;
+      --primary-hover: #c9323d;
+      --accent: #F77F00;
+      --dark: #2C2C2C;
+      --dark-hover: #1a1a1a;
+      --text-main: #1F1F1F;
+      --text-muted: #666666;
+      --bg-main: #F5F1E8;
+      --bg-white: #ffffff;
+      --border-light: #eeeeee;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+      --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+      --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+      --shadow-red: 0 10px 20px rgba(230, 57, 70, 0.3);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+      --font-body: 'Inter', sans-serif;
+      --font-heading: 'Poppins', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-main);
+      background-color: var(--bg-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      line-height: 1.2;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      border: none;
+      background: none;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* --- TYPOGRAPHY & UTILITIES --- */
+    .text-center { text-align: center; }
+    .text-primary { color: var(--primary); }
+    .text-accent { color: var(--accent); }
+    .text-muted { color: var(--text-muted); }
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+      box-shadow: var(--shadow-red);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+    .btn-dark {
+      background-color: var(--dark);
+      color: white;
+    }
+    .btn-dark:hover {
+      background-color: var(--dark-hover);
+    }
+    .btn-white {
+      background-color: white;
+      color: var(--dark);
+    }
+    .btn-white:hover {
+      background-color: #f9f9f9;
+    }
+
+    /* --- NAVIGATION --- */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background-color: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: none;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .phone-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+    .phone-link:hover { color: var(--primary); }
+
+    .cart-btn {
+      position: relative;
+      padding: 8px;
+      color: var(--dark);
+      transition: color 0.2s;
+    }
+    .cart-btn:hover { color: var(--primary); }
+    .cart-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background-color: var(--primary);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: bold;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate(25%, -25%);
+    }
+
+    .mobile-menu-btn {
+      display: block;
+      padding: 8px;
+      color: var(--dark);
+    }
+
+    /* Mobile Menu Drawer */
+    .mobile-nav {
+      display: none;
+      position: absolute;
+      top: 80px;
+      left: 0;
+      width: 100%;
+      background: white;
+      box-shadow: var(--shadow-lg);
+      padding: 20px;
+      flex-direction: column;
+      gap: 16px;
+      border-top: 1px solid var(--border-light);
+    }
+    .mobile-nav.active { display: flex; }
+    .mobile-nav a, .mobile-nav button {
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      text-align: left;
+      border-radius: var(--radius-sm);
+    }
+    .mobile-nav a:hover { background-color: var(--bg-main); }
+    .mobile-phone-btn {
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      text-align: center !important;
+      font-weight: bold !important;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      position: relative;
+      padding: 160px 0 100px;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.5) 50%, transparent 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: white;
+      max-width: 650px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 32px;
+      color: #e0e0e0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* --- FEATURES --- */
+    .features {
+      background: white;
+      padding: 60px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      text-align: center;
+    }
+
+    .feature-card {
+      padding: 20px;
+    }
+
+    .feature-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .feature-icon.red { background: #fee2e2; color: var(--primary); }
+    .feature-icon.orange { background: #ffedd5; color: var(--accent); }
+    .feature-icon.green { background: #dcfce7; color: #16a34a; }
+    
+    .feature-card h3 { margin-bottom: 8px; font-size: 1.25rem; }
+
+    /* --- MENU SECTION --- */
+    .menu-section {
+      padding: 80px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .section-header h2 {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+
+    .category-filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .filter-btn {
+      padding: 8px 24px;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      background: white;
+      color: var(--text-muted);
+      border: 1px solid var(--border-light);
+      transition: all 0.2s;
+    }
+    .filter-btn:hover { background: #f9f9f9; }
+    .filter-btn.active {
+      background: var(--dark);
+      color: white;
+      border-color: var(--dark);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.3s, transform 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .menu-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-5px);
+    }
+
+    .menu-img-wrapper {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
+    .menu-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .menu-card:hover .menu-img-wrapper img {
+      transform: scale(1.05);
+    }
+    .badge-popular {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--accent);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .menu-content {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .menu-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .menu-desc {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+    .spice-level {
+      display: flex;
+      gap: 2px;
+      margin-bottom: 16px;
+      font-size: 0.8rem;
+    }
+    .menu-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+    .menu-price {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .add-to-cart-btn {
+      background: var(--dark);
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .add-to-cart-btn:hover { background: var(--dark-hover); }
+
+    /* --- ABOUT SECTION --- */
+    .about {
+      background: white;
+      padding: 80px 0;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-img-container {
+      position: relative;
+    }
+    .about-img-container img {
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+    .about-badge {
+      display: none;
+      position: absolute;
+      bottom: -30px;
+      right: -30px;
+      background: var(--accent);
+      color: white;
+      padding: 24px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+    }
+    .about-badge h4 { font-size: 2.5rem; line-height: 1; margin-bottom: 4px; }
+    .about-badge p { font-weight: 700; color: #ffedd5; }
+    
+    .about-text h2 {
+      font-size: 2.5rem;
+      margin-bottom: 24px;
+    }
+    .about-text p {
+      color: var(--text-muted);
+      font-size: 1.125rem;
+      margin-bottom: 24px;
+    }
+    .about-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .about-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .about-list .icon { color: var(--primary); margin-top: 4px; flex-shrink: 0; }
+    .about-list strong { display: block; color: var(--dark); font-size: 1.1rem;}
+
+    /* --- TESTIMONIALS --- */
+    .testimonials {
+      background: var(--dark);
+      color: white;
+      padding: 80px 0;
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .review-card {
+      background: #3A3A3A;
+      padding: 32px;
+      border-radius: var(--radius-md);
+    }
+    .stars {
+      color: var(--accent);
+      display: flex;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+    .review-card p {
+      color: #cccccc;
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+    .review-card h4 { font-weight: 700; }
+
+    /* --- LOCATION --- */
+    .location {
+      background: white;
+      padding: 80px 0;
+    }
+    .location-card {
+      background: var(--bg-main);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+    .location-info {
+      padding: 40px;
+    }
+    .location-info h2 { font-size: 2rem; margin-bottom: 32px; }
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .info-item .icon { color: var(--primary); margin-top: 4px; flex-shrink: 0; }
+    .info-item h4 { font-size: 1.125rem; margin-bottom: 4px; }
+    .info-item p { color: var(--text-muted); }
+    .info-links {
+      display: flex;
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .info-links a {
+      font-size: 0.875rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .info-links a.call { color: var(--primary); }
+    .info-links a.wa { color: #16a34a; }
+    
+    .location-map {
+      background: #e5e5e5;
+      min-height: 400px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .location-map::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1000');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.4;
+      mix-blend-mode: multiply;
+    }
+    .map-overlay-card {
+      position: relative;
+      background: white;
+      padding: 24px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      max-width: 300px;
+      z-index: 1;
+    }
+    .map-overlay-card .icon { color: var(--primary); width: 40px; height: 40px; margin: 0 auto 12px; }
+    .map-overlay-card h3 { margin-bottom: 8px; }
+    .map-overlay-card p { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 16px; }
+    .map-overlay-card .btn { width: 100%; padding: 10px; font-size: 0.875rem; }
+
+    /* --- FOOTER --- */
+    .footer {
+      background: #1a1a1a;
+      color: #a3a3a3;
+      padding: 60px 0 30px;
+      border-top: 1px solid black;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-logo { font-size: 1.5rem; font-family: var(--font-heading); color: white; margin-bottom: 16px; }
+    .footer-logo span { color: var(--primary); }
+    .social-links { display: flex; gap: 16px; margin-top: 24px; }
+    .social-links a {
+      width: 40px; height: 40px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+      transition: background 0.2s;
+    }
+    .social-links a:hover { background: var(--primary); }
+    
+    .footer-col h4 { color: white; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col ul a { transition: color 0.2s; }
+    .footer-col ul a:hover { color: white; }
+    .footer-contact li { display: flex; align-items: center; gap: 8px; }
+    .footer-contact .icon { color: var(--primary); width: 16px; height: 16px; }
+    
+    .footer-bottom {
+      border-top: 1px solid #333;
+      padding-top: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.75rem;
+    }
+    .footer-bottom-links { display: flex; gap: 16px; }
+
+    /* --- CART DRAWER --- */
+    .cart-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+    .cart-overlay.active { opacity: 1; visibility: visible; }
+    
+    .cart-drawer {
+      position: fixed;
+      top: 0; right: 0;
+      width: 100%;
+      max-width: 450px;
+      height: 100%;
+      background: white;
+      z-index: 2001;
+      transform: translateX(100%);
+      transition: transform 0.3s ease-out;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+    }
+    .cart-drawer.active { transform: translateX(0); }
+    
+    .cart-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cart-header h2 { display: flex; align-items: center; gap: 8px; font-size: 1.25rem; }
+    .cart-count-badge { background: var(--primary); color: white; font-size: 0.75rem; padding: 2px 8px; border-radius: var(--radius-full); }
+    .close-cart { padding: 8px; border-radius: 50%; background: var(--bg-main); transition: background 0.2s; }
+    .close-cart:hover { background: #e5e5e5; }
+    
+    .cart-body {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    
+    /* Cart States */
+    .cart-empty, .cart-items-view, .checkout-view, .success-view { display: none; }
+    .cart-empty.active, .cart-items-view.active, .checkout-view.active, .success-view.active { display: block; }
+    
+    /* Empty State */
+    .cart-empty { text-align: center; padding-top: 60px; color: var(--text-muted); }
+    .cart-empty svg { width: 64px; height: 64px; color: #ccc; margin-bottom: 16px; }
+    .cart-empty h3 { color: var(--dark); margin-bottom: 8px; }
+    .cart-empty p { margin-bottom: 24px; font-size: 0.875rem; }
+
+    /* Order Mode Toggle */
+    .order-mode-toggle {
+      display: flex;
+      background: var(--bg-main);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 20px;
+    }
+    .mode-btn {
+      flex: 1;
+      padding: 8px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+    .mode-btn.active {
+      background: white;
+      color: var(--dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Cart Items */
+    .cart-item {
+      display: flex;
+      gap: 16px;
+      background: white;
+      border: 1px solid var(--border-light);
+      padding: 12px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+    .cart-item img { width: 80px; height: 80px; object-fit: cover; border-radius: var(--radius-sm); }
+    .cart-item-details { flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .cart-item-title { font-weight: 700; font-size: 0.875rem; line-height: 1.2; }
+    .cart-item-price { color: var(--primary); font-weight: 700; font-size: 0.875rem; margin-top: 4px; }
+    .qty-controls { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+    .qty-btn { width: 28px; height: 28px; background: var(--bg-main); border-radius: 50%; font-weight: bold; }
+    .qty-num { font-size: 0.875rem; font-weight: 700; width: 16px; text-align: center; }
+
+    /* Totals */
+    .cart-totals { border-top: 1px solid var(--border-light); padding-top: 16px; margin-top: 24px; }
+    .total-row { display: flex; justify-content: space-between; color: var(--text-muted); margin-bottom: 12px; font-size: 0.875rem;}
+    .total-row.grand-total { font-weight: 900; color: var(--dark); font-size: 1.25rem; border-top: 1px solid var(--border-light); padding-top: 12px; }
+
+    /* Checkout Form */
+    .checkout-form label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 4px; margin-top: 16px; }
+    .checkout-form input, .checkout-form textarea, .checkout-form select {
+      width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: var(--radius-sm); font-family: inherit; font-size: 0.875rem;
+    }
+    .checkout-form input:focus, .checkout-form textarea:focus, .checkout-form select:focus {
+      outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(230,57,70,0.2);
+    }
+
+    /* Success View */
+    .success-view { text-align: center; padding-top: 40px; }
+    .success-icon { width: 80px; height: 80px; background: #dcfce7; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; color: #16a34a; }
+    .success-icon svg { width: 40px; height: 40px; }
+    .success-view h3 { font-size: 1.5rem; margin-bottom: 8px; }
+    .success-view p { color: var(--text-muted); margin-bottom: 24px; }
+    .success-note { background: var(--bg-main); padding: 16px; border-radius: var(--radius-sm); font-size: 0.875rem; color: var(--text-muted); }
+
+    /* Cart Footer */
+    .cart-footer { padding: 20px; border-top: 1px solid var(--border-light); background: #f9f9f9; }
+    .cart-footer-btns { display: flex; gap: 12px; }
+    .cart-footer-btns .btn { flex: 1; }
+    .btn-checkout-proceed { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+
+    /* --- MEDIA QUERIES --- */
+    @media (min-width: 768px) {
+      .hero h1 { font-size: 4.5rem; }
+      .features-grid { grid-template-columns: repeat(3, 1fr); }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-bottom { flex-direction: row; justify-content: space-between; }
+    }
+
+    @media (min-width: 1024px) {
+      .nav-links { display: flex; }
+      .nav-actions { display: flex; }
+      .mobile-menu-btn, .mobile-cart-btn { display: none; }
+      
+      .hero h1 { font-size: 5rem; }
+      .menu-grid { grid-template-columns: repeat(4, 1fr); }
+      
+      .about-grid { grid-template-columns: 1fr 1fr; }
+      .about-badge { display: block; }
+      
+      .location-card { flex-direction: row; }
+      .location-info { flex: 1; padding: 60px; }
+      .location-map { flex: 1; }
+      
+      .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <div class="logo" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <div class="logo-icon"><i data-lucide="flame"></i></div>
+        <span>Chickenfeast<span class="text-accent">.ng</span></span>
+      </div>
+      
+      <div class="nav-links">
+        <a href="#" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#location">Location</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="tel:08066482553" class="phone-link">
+          <i data-lucide="phone" style="width:16px;height:16px"></i> 0806 648 2553
+        </a>
+        <button class="cart-btn" onclick="openCart()">
+          <i data-lucide="shopping-bag"></i>
+          <span class="cart-badge" id="desktop-cart-badge" style="display:none">0</span>
+        </button>
+        <button class="btn btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Order Now</button>
+      </div>
+
+      <div class="nav-actions" style="display: flex;" id="mobile-nav-controls">
+        <button class="cart-btn mobile-cart-btn" onclick="openCart()">
+          <i data-lucide="shopping-bag"></i>
+          <span class="cart-badge" id="mobile-cart-badge" style="display:none">0</span>
+        </button>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+          <i data-lucide="menu" id="menu-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobile-menu">
+      <a href="#" onclick="toggleMobileMenu(); window.scrollTo({top:0, behavior:'smooth'}); return false;">Home</a>
+      <a href="#menu" onclick="toggleMobileMenu()">Menu</a>
+      <a href="#about" onclick="toggleMobileMenu()">About</a>
+      <a href="#location" onclick="toggleMobileMenu()">Location & Hours</a>
+      <hr style="border:none; border-top:1px solid var(--border-light); margin: 8px 0">
+      <a href="tel:08066482553" class="mobile-phone-btn"><i data-lucide="phone" style="width:16px;height:16px"></i> Call 0806 648 2553</a>
+      <button class="btn btn-primary" style="width: 100%" onclick="toggleMobileMenu(); document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Start Order</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&q=80&w=2000" alt="Delicious Fried Chicken" class="hero-bg" onerror="this.src='https://images.unsplash.com/photo-1526318896980-cf78c08b2474?auto=format&fit=crop&q=80&w=2000'">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <div class="status-badge">
+          <i data-lucide="clock" style="width:16px;height:16px; color:var(--accent)"></i> Open Today until 6:00 PM
+        </div>
+        <h1>Crispy Chicken, <br><span class="text-accent">Fresh Taste.</span></h1>
+        <p>Your favorite chicken destination in Agunmo. Experience quick service, premium quality, and unbeatable prices.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+            Order Online Now <i data-lucide="arrow-right" style="width:20px;height:20px"></i>
+          </button>
+          <button class="btn btn-white" onclick="document.getElementById('location').scrollIntoView({behavior:'smooth'})">
+            <i data-lucide="map-pin" style="width:20px;height:20px"></i> Get Directions
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+      <div class="container features-grid">
+        <div class="feature-card">
+          <div class="feature-icon red"><i data-lucide="clock"></i></div>
+          <h3>Quick Service</h3>
+          <p class="text-muted">Fast preparation without compromising on our premium quality.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon orange"><i data-lucide="flame"></i></div>
+          <h3>Fresh Ingredients</h3>
+          <p class="text-muted">Locally sourced, freshly prepared chicken with our secret spice blend.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon green"><i data-lucide="shopping-bag"></i></div>
+          <h3>Easy Ordering</h3>
+          <p class="text-muted">Dine-in, takeaway, or have it delivered right to your doorstep.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu" class="menu-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Our Menu</h2>
+          <p class="text-muted">Explore our delicious range of chicken meals, combos, and sides. Freshly prepared just for you.</p>
+        </div>
+
+        <div class="category-filters" id="category-filters">
+          <!-- Filters generated by JS -->
+        </div>
+
+        <div class="menu-grid" id="menu-grid">
+          <!-- Menu Items generated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about">
+      <div class="container about-grid">
+        <div class="about-img-container">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=1000" alt="Restaurant Ambiance" onerror="this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1000'">
+          <div class="about-badge">
+            <h4>100%</h4>
+            <p>Fresh Chicken<br>Every Day</p>
+          </div>
+        </div>
+        <div class="about-text">
+          <h2>Why Choose Chickenfeast?</h2>
+          <p>Located in the heart of Agunmo on Oko Afo Road, Chickenfeast.ng was born out of a passion for bringing the most flavorful, crispy, and fresh chicken meals to our community.</p>
+          <p>Whether you're an office worker looking for a quick lunch, a family wanting a casual dinner, or just craving the best chicken in Lagos, we guarantee quality in every bite.</p>
+          
+          <ul class="about-list">
+            <li>
+              <i data-lucide="check-circle" class="icon"></i>
+              <div>
+                <strong>Strict Quality Assurance</strong>
+                <span class="text-muted">We source only the best ingredients and prep fresh daily.</span>
+              </div>
+            </li>
+            <li>
+              <i data-lucide="check-circle" class="icon"></i>
+              <div>
+                <strong>Value for Money</strong>
+                <span class="text-muted">Generous portions at competitive prices.</span>
+              </div>
+            </li>
+            <li>
+              <i data-lucide="check-circle" class="icon"></i>
+              <div>
+                <strong>Family Friendly</strong>
+                <span class="text-muted">A welcoming atmosphere for everyone, with ample parking.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+      <div class="container">
+        <div class="section-header" style="color:white">
+          <h2>Loved by Lagosians</h2>
+          <p style="color:#a3a3a3">Don't just take our word for it. Here's what our customers are saying.</p>
+        </div>
+        <div class="testimonials-grid" id="testimonials-grid">
+          <!-- Reviews generated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section id="location" class="location">
+      <div class="container">
+        <div class="location-card">
+          <div class="location-info">
+            <h2>Visit Us</h2>
+            
+            <div class="info-item">
+              <i data-lucide="map-pin" class="icon"></i>
+              <div>
+                <h4>Address</h4>
+                <p>Oko Afo Road,<br>Lagos 103101, Lagos, Nigeria<br>(Plus Code: F2JH+HJ Agunmo)</p>
+              </div>
+            </div>
+            
+            <div class="info-item">
+              <i data-lucide="clock" class="icon"></i>
+              <div>
+                <h4>Hours</h4>
+                <p>Monday - Sunday<br>Open until 6:00 PM</p>
+              </div>
+            </div>
+            
+            <div class="info-item">
+              <i data-lucide="phone" class="icon"></i>
+              <div>
+                <h4>Contact</h4>
+                <p>0806 648 2553</p>
+                <div class="info-links">
+                  <a href="tel:08066482553" class="call">Call Now <i data-lucide="chevron-right" style="width:14px;height:14px"></i></a>
+                  <a href="https://wa.me/2348066482553" target="_blank" class="wa">WhatsApp <i data-lucide="chevron-right" style="width:14px;height:14px"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="location-map">
+            <div class="map-overlay-card">
+              <i data-lucide="map-pin" class="icon"></i>
+              <h3>Chickenfeast.ng</h3>
+              <p>Oko Afo Road, Agunmo, Lagos</p>
+              <a href="https://maps.google.com/?q=Oko+Afo+Road,+Lagos+103101,+Nigeria" target="_blank" class="btn btn-primary">Open in Google Maps</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">Chickenfeast<span>.ng</span></div>
+          <p style="margin-bottom: 24px;">Crispy chicken, fresh taste. Your favorite quick service restaurant in Lagos.</p>
+          <div class="social-links">
+            <a href="#"><i data-lucide="facebook" style="width:20px;height:20px"></i></a>
+            <a href="#"><i data-lucide="instagram" style="width:20px;height:20px"></i></a>
+            <a href="https://wa.me/2348066482553" target="_blank"><i data-lucide="message-circle" style="width:20px;height:20px"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#" onclick="window.scrollTo(0,0); return false;">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#location">Location</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#menu">Dine-In</a></li>
+            <li><a href="#menu">Takeaway</a></li>
+            <li><a href="#menu">Fast Delivery</a></li>
+            <li><a href="#location">Bulk Orders</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col footer-contact">
+          <h4>Contact</h4>
+          <ul>
+            <li><i data-lucide="map-pin" class="icon"></i> Oko Afo Road, Lagos</li>
+            <li><i data-lucide="phone" class="icon"></i> 0806 648 2553</li>
+            <li><i data-lucide="clock" class="icon"></i> Open until 6:00 PM</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> Chickenfeast.ng. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h2 id="cart-title">
+        Your Order <span class="cart-count-badge" id="cart-header-badge" style="display:none">0</span>
+      </h2>
+      <button class="close-cart" onclick="closeCart()"><i data-lucide="x"></i></button>
+    </div>
+    
+    <div class="cart-body">
+      <!-- 1. Empty Cart -->
+      <div class="cart-empty active" id="view-empty">
+        <i data-lucide="shopping-bag"></i>
+        <h3>Your cart is empty</h3>
+        <p>Looks like you haven't added any delicious chicken yet!</p>
+        <button class="btn btn-dark" onclick="closeCart(); document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Browse Menu</button>
+      </div>
+
+      <!-- 2. Cart Items -->
+      <div class="cart-items-view" id="view-items">
+        <div class="order-mode-toggle">
+          <button class="mode-btn active" id="mode-delivery" onclick="setOrderMode('delivery')">Delivery</button>
+          <button class="mode-btn" id="mode-pickup" onclick="setOrderMode('pickup')">Takeaway / Pickup</button>
+        </div>
+        
+        <div id="cart-items-container">
+          <!-- Items injected by JS -->
+        </div>
+
+        <div class="cart-totals">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">₦0</span>
+          </div>
+          <div class="total-row" id="delivery-fee-row">
+            <span>Delivery Fee</span>
+            <span id="cart-delivery">₦1,000</span>
+          </div>
+          <div class="total-row grand-total">
+            <span>Total</span>
+            <span id="cart-total">₦0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Checkout Form -->
+      <div class="checkout-view" id="view-checkout">
+        <h3 style="margin-bottom:16px">Checkout Details</h3>
+        <form class="checkout-form" id="checkout-form">
+          <label>Full Name</label>
+          <input type="text" required placeholder="John Doe">
+          
+          <label>Phone Number</label>
+          <input type="tel" required placeholder="080XXXXXXXX">
+          
+          <div id="address-field">
+            <label>Delivery Address (Agunmo area)</label>
+            <textarea rows="3" required placeholder="Enter full address..."></textarea>
+          </div>
+          
+          <label>Payment Method</label>
+          <select required>
+            <option>Pay on Delivery (Cash/Transfer)</option>
+            <option>Paystack (Card) - Coming Soon</option>
+          </select>
+        </form>
+      </div>
+
+      <!-- 4. Success -->
+      <div class="success-view" id="view-success">
+        <div class="success-icon"><i data-lucide="check-circle"></i></div>
+        <h3>Order Received!</h3>
+        <p>Thank you for choosing Chickenfeast.ng. Your delicious meal is being prepared.</p>
+        <div class="success-note">
+          We will call you shortly at the provided number to confirm your order details.
+        </div>
+      </div>
+    </div>
+    
+    <!-- Footer Actions -->
+    <div class="cart-footer" id="cart-footer" style="display:none">
+      <!-- Items Footer -->
+      <div id="footer-items">
+        <button class="btn btn-primary btn-checkout-proceed" onclick="setCartStep('checkout')">
+          <span>Proceed to Checkout</span>
+          <span id="btn-proceed-total">₦0</span>
+        </button>
+      </div>
+      
+      <!-- Checkout Footer -->
+      <div id="footer-checkout" class="cart-footer-btns" style="display:none">
+        <button class="btn btn-white" style="border:1px solid #ccc" onclick="setCartStep('cart')">Back</button>
+        <button class="btn btn-primary" onclick="submitOrder()">Confirm Order</button>
+      </div>
+      
+      <!-- Success Footer -->
+      <div id="footer-success" style="display:none">
+        <button class="btn btn-dark" style="width:100%" onclick="closeCart()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // --- DATA ---
+    const MENU_ITEMS = [
+      { id: 1, name: "Classic Fried Chicken (2pcs)", category: "Chicken", price: 3500, description: "Our signature crispy coated fried chicken, juicy on the inside.", image: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&q=80&w=600", popular: true, spiceLevel: 0 },
+      { id: 2, name: "Spicy Pepper Chicken", category: "Chicken", price: 4500, description: "Grilled chicken heavily glazed in our fiery local pepper sauce.", image: "https://images.unsplash.com/photo-1606680236465-d0beeb6a9d98?auto=format&fit=crop&q=80&w=600", popular: true, spiceLevel: 3 },
+      { id: 3, name: "Chickenfeast Ultimate Combo", category: "Combos", price: 7500, description: "3pcs Fried Chicken, Large Fries, Coleslaw, and a pet drink.", image: "https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&q=80&w=600", popular: true, spiceLevel: 1 },
+      { id: 4, name: "Jollof Rice & Grilled Chicken", category: "Combos", price: 5500, description: "Smoky party Jollof rice served with a quarter grilled chicken and plantains.", image: "https://images.unsplash.com/photo-1662116765994-67252cb7ecfc?auto=format&fit=crop&q=80&w=600", popular: true, spiceLevel: 2 },
+      { id: 5, name: "Crispy Chicken Wings (6pcs)", category: "Chicken", price: 4000, description: "Deep-fried wings tossed in your choice of BBQ or spicy sauce.", image: "https://images.unsplash.com/photo-1524114664604-cd8133cd67ad?auto=format&fit=crop&q=80&w=600", popular: false, spiceLevel: 1 },
+      { id: 6, name: "Golden French Fries", category: "Sides", price: 1500, description: "Crispy on the outside, fluffy on the inside. Lightly salted.", image: "https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&q=80&w=600", popular: false, spiceLevel: 0 },
+      { id: 7, name: "Fried Plantains (Dodo)", category: "Sides", price: 1200, description: "Sweet, ripe plantains fried to golden perfection.", image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&q=80&w=600", popular: false, spiceLevel: 0 },
+      { id: 8, name: "Creamy Coleslaw", category: "Sides", price: 1000, description: "Fresh cabbage and carrots in our signature creamy dressing.", image: "https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?auto=format&fit=crop&q=80&w=600", popular: false, spiceLevel: 0 }
+    ];
+
+    const REVIEWS = [
+      { id: 1, name: "Oluwaseun A.", rating: 5, text: "The best chicken I've had in Agunmo! The pepper chicken is exactly the right amount of spicy. Delivery was super fast too." },
+      { id: 2, name: "Chika M.", rating: 5, text: "Great value for money. The Chickenfeast combo is massive and easily feeds two. My new go-to lunch spot!" },
+      { id: 3, name: "Daniel E.", rating: 4, text: "Very clean environment and the staff is friendly. The fried chicken was crispy and fresh. Will definitely be coming back." }
+    ];
+
+    // --- STATE ---
+    let cart = [];
+    let currentCategory = 'All';
+    let orderMode = 'delivery'; // 'delivery' or 'pickup'
+    let cartStep = 'cart'; // 'cart', 'checkout', 'success'
+
+    // --- UTILS ---
+    const formatCurrency = (amount) => {
+      return new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN', minimumFractionDigits: 0 }).format(amount);
+    };
+
+    // --- INITIALIZATION ---
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      
+      // Extract unique categories
+      const categories = ['All', ...new Set(MENU_ITEMS.map(item => item.category))];
+      renderCategoryFilters(categories);
+      
+      renderMenu();
+      renderReviews();
+      
+      // Initialize Lucide Icons for static HTML
+      lucide.createIcons();
+
+      // Ensure mobile nav is correct on resize
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1024) {
+          const mobileMenu = document.getElementById('mobile-menu');
+          if(mobileMenu.classList.contains('active')) toggleMobileMenu();
+        }
+      });
+    });
+
+    // --- MOBILE MENU ---
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('menu-icon');
+      
+      if (menu.classList.contains('active')) {
+        menu.classList.remove('active');
+        icon.setAttribute('data-lucide', 'menu');
+      } else {
+        menu.classList.add('active');
+        icon.setAttribute('data-lucide', 'x');
+      }
+      lucide.createIcons();
+    }
+
+    // --- RENDERING FUNCTIONS ---
+    function renderCategoryFilters(categories) {
+      const container = document.getElementById('category-filters');
+      container.innerHTML = categories.map(cat => `
+        <button class="filter-btn ${cat === currentCategory ? 'active' : ''}" 
+                onclick="setCategory('${cat}')">
+          ${cat}
+        </button>
+      `).join('');
+    }
+
+    function setCategory(category) {
+      currentCategory = category;
+      // Extract unique categories to re-render buttons for active state
+      const categories = ['All', ...new Set(MENU_ITEMS.map(item => item.category))];
+      renderCategoryFilters(categories);
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const container = document.getElementById('menu-grid');
+      const filtered = currentCategory === 'All' 
+        ? MENU_ITEMS 
+        : MENU_ITEMS.filter(item => item.category === currentCategory);
+
+      container.innerHTML = filtered.map(item => `
+        <div class="menu-card">
+          <div class="menu-img-wrapper">
+            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://images.unsplash.com/photo-1526318896980-cf78c08b2474?auto=format&fit=crop&q=80&w=600'">
+            ${item.popular ? `<div class="badge-popular"><i data-lucide="star" style="width:12px;height:12px;fill:currentColor"></i> Popular</div>` : ''}
+          </div>
+          <div class="menu-content">
+            <h3 class="menu-title">${item.name}</h3>
+            <p class="menu-desc">${item.description}</p>
+            ${item.spiceLevel > 0 ? `
+              <div class="spice-level" title="Spice Level: ${item.spiceLevel}">
+                ${'🌶️'.repeat(item.spiceLevel)}
+              </div>
+            ` : '<div style="height: 16px; margin-bottom: 16px;"></div>'}
+            
+            <div class="menu-footer">
+              <span class="menu-price">${formatCurrency(item.price)}</span>
+              <button class="add-to-cart-btn" onclick="addToCart(${item.id})" aria-label="Add to cart">
+                <i data-lucide="shopping-bag" style="width:20px;height:20px"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      
+      lucide.createIcons();
+    }
+
+    function renderReviews() {
+      const container = document.getElementById('testimonials-grid');
+      container.innerHTML = REVIEWS.map(review => `
+        <div class="review-card">
+          <div class="stars">
+            ${Array(review.rating).fill('<i data-lucide="star" style="width:20px;height:20px;fill:currentColor"></i>').join('')}
+          </div>
+          <p>"${review.text}"</p>
+          <h4>${review.name}</h4>
+        </div>
+      `).join('');
+    }
+
+    // --- CART LOGIC ---
+    function addToCart(id) {
+      const item = MENU_ITEMS.find(i => i.id === id);
+      const existing = cart.find(i => i.id === id);
+      
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...item, qty: 1 });
+      }
+      
+      openCart();
+      updateCartUI();
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (item) {
+        item.qty += delta;
+        if (item.qty <= 0) {
+          cart = cart.filter(i => i.id !== id);
+        }
+      }
+      updateCartUI();
+    }
+
+    function setOrderMode(mode) {
+      orderMode = mode;
+      document.getElementById('mode-delivery').classList.toggle('active', mode === 'delivery');
+      document.getElementById('mode-pickup').classList.toggle('active', mode === 'pickup');
+      
+      // Toggle address field in checkout form
+      const addressField = document.getElementById('address-field');
+      const addressInput = addressField.querySelector('textarea');
+      if(mode === 'delivery') {
+        addressField.style.display = 'block';
+        addressInput.setAttribute('required', 'true');
+      } else {
+        addressField.style.display = 'none';
+        addressInput.removeAttribute('required');
+      }
+      
+      updateCartUI();
+    }
+
+    function setCartStep(step) {
+      cartStep = step;
+      updateCartUI();
+    }
+
+    function submitOrder() {
+      const form = document.getElementById('checkout-form');
+      if (form.checkValidity()) {
+        setCartStep('success');
+        // Clear cart after short delay
+        setTimeout(() => { cart = []; updateCartUI(); }, 500);
+      } else {
+        form.reportValidity();
+      }
+    }
+
+    function openCart() {
+      document.getElementById('cart-drawer').classList.add('active');
+      document.getElementById('cart-overlay').classList.add('active');
+      if (cartStep === 'success') setCartStep('cart');
+      updateCartUI();
+    }
+
+    function closeCart() {
+      document.getElementById('cart-drawer').classList.remove('active');
+      document.getElementById('cart-overlay').classList.remove('active');
+    }
+
+    function updateCartUI() {
+      // 1. Update Badges
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const badges = ['desktop-cart-badge', 'mobile-cart-badge', 'cart-header-badge'];
+      badges.forEach(id => {
+        const el = document.getElementById(id);
+        if(totalItems > 0 && cartStep !== 'success') {
+          el.style.display = 'flex';
+          el.textContent = totalItems;
+        } else {
+          el.style.display = 'none';
+        }
+      });
+
+      // 2. Hide all views
+      ['view-empty', 'view-items', 'view-checkout', 'view-success'].forEach(id => {
+        document.getElementById(id).classList.remove('active');
+      });
+      document.getElementById('cart-footer').style.display = 'none';
+      
+      // Update Title
+      document.getElementById('cart-title').innerHTML = cartStep === 'success' 
+        ? 'Order Confirmed' 
+        : `Your Order <span class="cart-count-badge" id="cart-header-badge" style="display:${totalItems > 0 ? 'flex' : 'none'}">${totalItems}</span>`;
+
+      // 3. Show correct view based on state
+      if (cart.length === 0 && cartStep !== 'success') {
+        document.getElementById('view-empty').classList.add('active');
+      } 
+      else if (cartStep === 'cart') {
+        document.getElementById('view-items').classList.add('active');
+        document.getElementById('cart-footer').style.display = 'block';
+        
+        // Render Cart Items
+        const container = document.getElementById('cart-items-container');
+        container.innerHTML = cart.map(item => `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://images.unsplash.com/photo-1526318896980-cf78c08b2474?auto=format&fit=crop&q=80&w=200'">
+            <div class="cart-item-details">
+              <div>
+                <div class="cart-item-title">${item.name}</div>
+                <div class="cart-item-price">${formatCurrency(item.price)}</div>
+              </div>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="updateQty(${item.id}, -1)">-</button>
+                <div class="qty-num">${item.qty}</div>
+                <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        // Calculate Totals
+        const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+        const deliveryFee = orderMode === 'delivery' ? 1000 : 0;
+        const total = subtotal + deliveryFee;
+
+        document.getElementById('cart-subtotal').textContent = formatCurrency(subtotal);
+        document.getElementById('delivery-fee-row').style.display = orderMode === 'delivery' ? 'flex' : 'none';
+        document.getElementById('cart-total').textContent = formatCurrency(total);
+        document.getElementById('btn-proceed-total').textContent = formatCurrency(total);
+
+        // Footer buttons
+        document.getElementById('footer-items').style.display = 'block';
+        document.getElementById('footer-checkout').style.display = 'none';
+        document.getElementById('footer-success').style.display = 'none';
+
+      } 
+      else if (cartStep === 'checkout') {
+        document.getElementById('view-checkout').classList.add('active');
+        document.getElementById('cart-footer').style.display = 'block';
+        
+        document.getElementById('footer-items').style.display = 'none';
+        document.getElementById('footer-checkout').style.display = 'flex';
+        document.getElementById('footer-success').style.display = 'none';
+      } 
+      else if (cartStep === 'success') {
+        document.getElementById('view-success').classList.add('active');
+        document.getElementById('cart-footer').style.display = 'block';
+        
+        document.getElementById('footer-items').style.display = 'none';
+        document.getElementById('footer-checkout').style.display = 'none';
+        document.getElementById('footer-success').style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>
